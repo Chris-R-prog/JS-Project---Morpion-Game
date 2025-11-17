@@ -1,0 +1,331 @@
+* ,*::after ,*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+:root {
+  --gradient: #1a1e28;
+  --bg: #0b0c13;
+  --paper: #14161c;
+  --ink: #eef1f7;
+  --btn-background: #f3cff8;
+  --muted: #959eb3;
+  --blue-600: hsl(221.34, 97.06%, 53.5%);
+  --blue-400: #56a3ff;
+  --win: #c026d3;
+  --loose:#7c3aed;
+  --radius: 14px;
+  --gap: 1rem;
+}
+
+main {
+  position: relative;
+}
+
+body {
+  background: radial-gradient(1200px 800px at 20% 0%, var(--gradient) 0%, var(--bg) 60%);
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 1.7rem;
+  font-family: "Elms Sans", sans-serif;
+  color: var(--ink);
+}
+
+.header{
+  padding: 1rem;
+  margin-inline: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header__title{
+    width: 900px;
+    background-color: var(--paper);
+    text-align: center;
+    padding-block: 2rem;
+    color: var(--blue-600);
+    border: solid 1px var(--blue-400);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 15px hsl(212.79, 100%, 66.84%, 0.25);
+}
+
+.game-container{
+    position: relative;
+    max-width: 900px;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    margin: 1rem auto;
+    padding: 1rem;
+  }
+
+
+.image-container {
+  width: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--blue-400);
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  margin: 2rem 1.5rem;
+}
+
+.cover-image {
+  width:40rem;
+  object-fit: cover;
+
+  @media(max-width: 1300px){
+      width: 25rem;
+    }
+
+  @media(max-width: 600px){
+      width: 15rem;
+    }
+
+}
+
+.playerNames {
+  display: flex;
+  flex-direction: column;
+  margin: 2.5rem;
+
+}
+
+.player {
+  font-size: 2rem;
+  margin: .75rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player input {
+  padding: .5rem;
+  border-radius: 6px;
+}
+
+
+.game.display {
+  max-width: 900px;
+}
+
+.controls{
+  width: 900px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: var(--paper);
+  padding-block: 2rem;
+  border: solid 1px var(--blue-400);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 15px hsl(212.79, 100%, 66.84%, 0.25);
+}
+
+.control-title {
+    color: var(--blue-600);
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+    padding: .75rem;
+    margin: 2rem;
+    border-bottom: 1px solid ;
+}
+
+.control-display {
+  font-size: 3rem;
+}
+
+.game-area {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  width: 60rem;
+  height: 60rem;
+  margin: 24px auto;
+  position: relative; 
+  overflow: hidden; 
+  background:var(--paper);
+  border: 1px solid var(--blue-400)
+}
+
+.default-text {
+    margin: .5rem;
+    font-weight: 400;
+    font-style: italic;
+    padding-inline: 2rem;
+    font-size: 2rem;
+}
+
+.game-start {
+    margin: 2rem .5rem; 
+    font-weight: 600;
+    font-size: 2rem;
+    font-style: italic;
+    padding-inline: 2rem;
+    color: var(--blue-400);
+}
+
+.player-name {
+  color: var(--blue-600);
+  font-size: 2.5rem;
+}
+
+#firstPlayerNameDisplay, 
+#secondPlayerNameDisplay {
+  font-weight: 700;  
+  font-size: 2.5rem;
+}
+
+.gradient {
+  text-transform: uppercase;
+  background: linear-gradient(to right, gold,rgb(179, 33, 52));
+  background-clip: text;
+  color: transparent;
+}
+
+.cell {
+  position: relative;
+  background: radial-gradient(1200px 800px at 20% 0%, var(--gradient) 0%, var(--bg) 60%);
+  width: 18rem;
+  height: 18rem;
+  margin: .75rem;
+  z-index: 1;
+}
+
+.cell::before {
+  content:"";
+  position: absolute;
+  inset: 0;
+  background: url(../images/morpion.png) center;
+  opacity: 0.1;
+  z-index: -1
+}
+
+.X {
+ color: red;
+ font-size: 12rem;
+ font-weight: 600;
+}
+
+.O {
+ color: red;
+ font-size: 12rem;
+ font-weight: 600;
+}
+
+.win{
+  background: linear-gradient(to right, gold, rgb(179, 33, 52));
+  background-clip: text;
+  color: transparent;
+  transform: rotateY(180deg);
+  transition: transform .8s;
+}
+
+.button {
+    font-size: 1.8rem;
+    margin: 0 2rem;
+    padding: 1rem 1.75rem;
+    background-color: var(--blue-600);
+    color: var(--ink);
+    border-radius: var(--radius);
+    transition: all 0.2s;
+    /*rajouter un boxshadow*/
+    box-shadow: 0 .8rem 1rem rgba(112, 81, 224, 0.2);
+  }
+
+  .button-light {
+    font-size: 1.6rem;
+    margin: 0 2rem;
+    padding: .5rem .75rem;
+    background-color: var(--blue-400);
+    color: var(--ink);
+    border-radius: 10px;
+    transition: all 0.2s;
+    /*rajouter un boxshadow*/
+    box-shadow: 0 .8rem 1rem rgba(112, 81, 224, 0.2);
+  }
+
+.button:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 .3rem 1rem rgba(112, 81, 224, 0.2);
+}
+
+.end-game-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.end-image-container {
+  width: 70%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--win);
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  margin: 2rem 1.5rem;
+}
+
+.end-title{
+    color: var(--win);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8rem;
+    text-align: center;
+    padding: .75rem;
+    margin: 2rem;
+}
+
+.vainqueur{
+  color: var(--loose);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+}
+
+.end-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#replay{
+    border-radius: 14px;
+    color: var(--win);
+    border-color: var(--win);
+    background-color: var(--paper);
+    font-size: 1.5rem;
+    font-weight: 400;
+    font-style: italic;
+    text-align: left;
+    padding: 1rem 1.5rem;
+    margin: 2rem;
+    border-bottom: 1px solid ;
+}
+
+.error-message {
+  font-size: 1.5rem;
+  color: red;
+  margin-top: .5rem;
+  opacity: 0;
+}
+
+.hidden {display: none;}

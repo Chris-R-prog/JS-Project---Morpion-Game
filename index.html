@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Elms+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <title>Morpion</title>
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__title">Jeu du Morpion</h1>
+    </header>
+    <main class="main">
+        <div class="game-container">
+            <div class="image-container">
+                <img class="cover-image" src="assets/images/morpion.png" alt="illustration du jeu Jolly Roger">
+            </div>
+            <div class="game-rules hidden" id="rules">
+                <h2 class="control-title">Règles du jeu</h2>
+                <p class="default-text">Vous jouez contre l'ordinateur ou un autre adversaire et vous devez aligner 3 jetons horizontalement, verticalement ou en diagonale pour gagner.</p>
+                <p class="game-start">Souhaitez-vous jouer à 2 joueurs ou contre l'ordinateur ?</p>
+                <button type="button" class="button" id="mode">Mode 2 joueurs</button>
+                <form class="playerNames" id="playerNamesForm" novalidate>
+                    <div class="player">
+                        <label for="playerNameOne" class="player-title">Votre nom Joueur 1 :</label>
+                        <input type="text" id="playerNameOne" name="playerNameOne" autocomplete="given-name">
+                        <h3 class="player-name" id="playerOneName"></h3>
+                        <button class="button-light" id="buttonPlayerOne" type="button">Enregistrer</button>
+                        <button class="button-light hidden" id="btnP1Update" type="button">Modifier</button>
+                    </div>
+
+                    <div class="player" id="playerTwo">
+                        <label for="playerNameTwo" class="player-title">Votre nom Joueur 2 :</label>
+                        <input type="text" id="playerNameTwo" name="playerNameTwo" autocomplete="given-name">
+                        <h3 class="Player-name" id="playerTwoName"></h3>
+                        <button id="buttonPlayerTwo" class="button-light" type="button">Enregistrer</button>
+                        <button class="button-light hidden" id="btnP2Update" type="button">Modifier</button>
+                    </div>
+
+                    <p class="error-message" id="errorMessage" aria-live="polite">
+                        Vous n'avez pas saisi de nom Joueur 1
+                    </p>
+                </form>
+                <p class="game-start">Appuyez sur entrée quand vous voulez commencer le jeu.</p>
+            </div>
+            <section class="game-display">
+                <div class="controls">
+                    <h3 class="player-name">Joueur X : </h3>
+                    <span class="gradient" id="firstPlayerNameDisplay"></span>
+                    <h3 class="player-name">Joueur O : </h3>
+                    <span class="gradient" id="secondPlayerNameDisplay"></span>
+                </div>
+                <div class="game-area">
+                </div>
+            </section>
+            <section class="end-game-display">
+                <div class="end-image-container">
+                    <img id="morpion-img" src="assets/images/morpion.png" alt="jolly roger">
+                </div>
+                <div>
+                    <h1 class="end-title">Match nul !</h1>
+                    <h2 class="vainqueur"></h2>
+                    <div class="end-display">
+                    </div>
+                </div>
+                <button id="replay">Nouvelle partie</button>
+            </section>
+        </div>
+    </main>
+    <script src="/assets/scripts/main.js"></script>
+</body>
+</html>
